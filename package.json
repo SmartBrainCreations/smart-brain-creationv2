@@ -5,8 +5,8 @@
   "packageManager": "pnpm@12.3.4",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "export": "next build",
+    "build": "next build --webpack",
+    "export": "next build --webpack",
     "start": "next start"
   },
   "dependencies": {
