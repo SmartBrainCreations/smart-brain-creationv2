@@ -2,11 +2,22 @@
 
 import type { FormEvent } from "react"
 import { useState } from "react"
+import { createClient } from "@supabase/supabase-js"
 import { ArrowUpRight, Check, Clock3, Mail, MapPin, Phone, Sparkles } from "lucide-react"
 import { Footer } from "@/components/site/sections"
 import { SiteHeader } from "@/components/site/site-page"
 
 type InquiryMode = "contact" | "demo"
+
+function readFormText(formData: FormData, name: string, maxLength: number) {
+  const value = formData.get(name)
+  return typeof value === "string" ? value.trim().slice(0, maxLength) : ""
+}
+
+function readOptionalFormText(formData: FormData, name: string, maxLength: number) {
+  const value = readFormText(formData, name, maxLength)
+  return value || null
+}
 
 type InquiryFieldProps = {
   id: string
@@ -40,23 +51,24 @@ function InquiryForm({ mode }: { mode: InquiryMode }) {
     setStatus("")
 
     try {
-      const response = await fetch("/api/inquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          mode,
-          fullName: formData.get("full-name"),
-          schoolName: formData.get("school-name"),
-          email: formData.get("email"),
-          phone: formData.get("phone"),
-          classRange: formData.get("class-range"),
-          preferredTime: formData.get("preferred-time"),
-          message: formData.get("message"),
-          notes: formData.get("notes"),
-        }),
+      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+      const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+      if (!supabaseUrl || !supabaseKey) throw new Error("Supabase is not configured")
+
+      const supabase = createClient(supabaseUrl, supabaseKey)
+      const { error } = await supabase.from("inquiries").insert({
+        mode,
+        full_name: readFormText(formData, "full-name", 120),
+        school_name: readFormText(formData, "school-name", 160),
+        email: readFormText(formData, "email", 254).toLowerCase(),
+        phone: readOptionalFormText(formData, "phone", 40),
+        class_range: readOptionalFormText(formData, "class-range", 60),
+        preferred_time: readOptionalFormText(formData, "preferred-time", 60),
+        message: readOptionalFormText(formData, "message", 2000),
+        notes: readOptionalFormText(formData, "notes", 2000),
       })
 
-      if (!response.ok) throw new Error("Inquiry submission failed")
+      if (error) throw error
 
       form.reset()
       setStatus("Thanks. Our team will be in touch soon.")

@@ -15,4 +15,10 @@ create table if not exists public.inquiries (
 alter table public.inquiries enable row level security;
 
 revoke all on table public.inquiries from public, anon, authenticated;
-grant insert on table public.inquiries to service_role;
+grant insert on table public.inquiries to anon, authenticated;
+
+create policy "Allow public inquiry submissions"
+  on public.inquiries
+  for insert
+  to anon, authenticated
+  with check (true);
