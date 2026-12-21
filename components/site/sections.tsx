@@ -405,12 +405,7 @@ export function TeamSection() {
           <p>Smart Brain Creations is built around a passionate team of educators, creatives, and program specialists who help schools deliver future-ready learning experiences. From lab setup to curriculum support and classroom delivery, our team works closely with school leaders to make every step simple and structured.</p>
         </div>
         <div className="team-cards">
-          <article className="person-card person-founder" data-reveal style={{ "--reveal-delay": "100ms" } as React.CSSProperties}>
-            <div className="person-art"><div className="person-monogram">SR</div><Sparkles className="person-spark" size={19} /></div>
-            <div className="person-copy"><h3>Founder: S. Rathod.</h3><p>Founder and vision leader of Smart Brain Creations, guiding the mission of making creative and digital education accessible in schools.</p></div>
-            <ArrowUpRight className="person-arrow" size={20} aria-hidden="true" />
-          </article>
-          <article className="person-card person-team" data-reveal style={{ "--reveal-delay": "200ms" } as React.CSSProperties}>
+          <article className="person-card person-team" data-reveal style={{ "--reveal-delay": "100ms" } as React.CSSProperties}>
             <div className="person-art"><div className="team-avatars" aria-hidden="true"><span><UsersRound size={19} /></span><span><Palette size={19} /></span><span><Lightbulb size={19} /></span></div><Sparkles className="person-spark" size={19} /></div>
             <div className="person-copy"><h3>Our Team</h3><p>A dedicated group of educators, facilitators, and creative mentors supporting curriculum planning, faculty coordination, and student engagement.</p></div>
             <ArrowUpRight className="person-arrow" size={20} aria-hidden="true" />
